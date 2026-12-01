@@ -1,0 +1,26 @@
+backend:
+  replicaCount: 2
+  image:
+    repository: travel_india_docker_compose-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 3001
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: travel_india_docker_compose-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 30089
+
+config:
+  PORT: "3001"
+
+secret:
+  DEMO_API_KEY: "travel-demo-12345"
